@@ -1,0 +1,31 @@
+# Environment
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build artifacts
+*.egg-info/
+dist/
+build/
+
+# Large media files
+*.mov
+*.mp4
+*.avi
+
+# Lock file (reproducible via uv sync)
+uv.lock
+
+# crewAI knowledge store
+knowledge/

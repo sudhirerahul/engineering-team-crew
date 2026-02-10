@@ -1,0 +1,35 @@
+# Phase 1 tasks only -- Phase 2 tasks are created dynamically in crew.py
+
+requirements_analysis_task:
+  description: >
+    Analyze the following requirements and produce a refined specification.
+    Identify edge cases, non-functional requirements, ambiguities, and assumptions.
+    Translate business needs into clear technical requirements that engineers can implement.
+    Here are the requirements: {requirements}
+    IMPORTANT: Output a structured analysis with refined requirements, edge cases,
+    non-functional requirements, and assumptions.
+  expected_output: >
+    A refined requirements specification with edge cases, non-functional requirements,
+    and assumptions clearly identified.
+  agent: business_analyst
+
+design_task:
+  description: >
+    Based on the refined requirements, design the complete system architecture.
+    Break the system into multiple Python modules, each with clear responsibilities.
+    For each module, specify:
+    - The module filename (e.g., 'inventory.py')
+    - The primary class name (e.g., 'Inventory')
+    - The purpose and responsibility
+    - The methods with their names, parameter signatures, and descriptions
+    - Dependencies on other modules (as a list of module filenames)
+    Also provide a system name, a summary of the architecture, any shared types
+    or constants, and integration notes on how the modules interact.
+    The system should be modular, testable, and follow separation of concerns.
+  expected_output: >
+    A complete system design with a list of modules, their classes, methods,
+    dependencies, and integration notes. Output as structured data matching
+    the required schema.
+  agent: engineering_lead
+  context:
+    - requirements_analysis_task
